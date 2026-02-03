@@ -4,7 +4,7 @@ use crate::{
         matter::{tables as matter, Matter},
         number::{tables as number, Number},
     },
-    data::{dat, Array, Value},
+    data::{Array, Value},
     error::{err, Error, Result},
 };
 
@@ -247,9 +247,8 @@ impl Tholder {
     }
 
     fn process_thold(&mut self, thold: &Value) -> Result<()> {
-        let result = thold.to_i64();
-        if result.is_ok() {
-            self.process_unweighted(result.unwrap())?;
+        if let Ok(value) = thold.to_i64() {
+            self.process_unweighted(value)?;
             return Ok(());
         }
 
